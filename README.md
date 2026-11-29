@@ -2,7 +2,7 @@
 
 Android SDK binaries and a sample app for integrating Optikos Prime vision checks.
 
-Version **0.1.0-beta.6** is a development beta that has not completed production validation. Commercial license terms are being prepared.
+Version **0.1.0-beta.7** is a development beta that has not completed production validation. Commercial license terms are being prepared.
 
 ## Install
 
@@ -35,8 +35,9 @@ The red palette uses these sRGB colors (Android configuration values include the
 | Primary and secondary text | `#1A1A1A` |
 | Primary button background | `#BF2B34` |
 | Primary button text | `#FFFFFF` |
-| Secondary button and assessment tile background | `#FAEEEF` |
+| Secondary button background | `#FAEEEF` |
 | Secondary button text | `#BF2B34` |
+| Assessment tile background | `#D9DADA` |
 
 At standard font scale, `Red` uses 24 sp bold titles, 18 sp body text, and 20 sp semibold button labels. It supplies 32 dp horizontal padding, 12 dp corners, and a 56 dp minimum button height. Buttons can grow for larger or multiline text. The theme applies to the SDK's existing screens and artwork.
 
@@ -97,3 +98,19 @@ Camera guidance, Help, and diopter chart labels retain their built-in `1.12f` ce
 ## Third-party licenses
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) and the [Apache-2.0 license text](APACHE-2.0.txt). These cover the applicable third-party components, not the Optikos Prime SDK itself.
+
+## Saved results and custom result UI (0.1.0-beta.7)
+
+See the [returned-result contract and JSON schema](Documentation/ReturnedResults.md) for exact fields, nullable answer semantics, Kotlin/Java getters, errors, and compatibility behavior. These additions require an updated SDK binary; they are not retroactively available in existing releases.
+
+Persist `result.json()`. Use `OptikosPrimeSavedResults(resultJSON = json, ..., style = OptikosPrimeStyle.Red)` for the SDK screen, or `OptikosPrimeResult.fromJson(json).localizedContent(context)` for custom UI. Java/View hosts can use `OptikosPrimeResultScreens.createView(...)`. Both presentation paths retain local license validation and use bundled translations. Restoration preserves historical assessments; new copy applies when the app upgrades its SDK. Do not persist localized strings.
+
+Additional integration APIs and compatibility details: [Android integration APIs](Documentation/AndroidParityAPIs.md). The [parity audit](Documentation/ParityAudit.md) describes the changes included in 0.1.0-beta.7.
+
+## React Native
+
+Use an app-owned native adapter for measurement, saved-result screens, or custom localized result UI. See the [React Native integration guide](https://github.com/optikosprime/OptikosPrimeSDK-iOS/blob/main/REACT_NATIVE.md) for the shared JavaScript contract and Android/iOS native calls. This SDK does not ship a React Native package.
+
+## Release notes
+
+See [CHANGELOG.md](CHANGELOG.md) for changes and compatibility notes.

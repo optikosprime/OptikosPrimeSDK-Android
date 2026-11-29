@@ -34,6 +34,8 @@ android {
             "com.optikosprime.sdk.OptikosPrimeEnvironment.$sdkEnvironmentEnum",
         )
     }
+    // Explicit SDK language selection must work offline for every bundled language.
+    bundle { language { enableSplit = false } }
     buildFeatures { compose = true; buildConfig = true }
     androidResources { noCompress += "task" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

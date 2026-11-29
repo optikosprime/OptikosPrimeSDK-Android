@@ -30,7 +30,7 @@ Add the dependency in your app's `build.gradle.kts` and sync:
 
 ```kotlin
 dependencies {
-    implementation("com.optikosprime:sdk:0.1.0-beta.6")
+    implementation("com.optikosprime:sdk:0.1.0-beta.7")
 }
 ```
 
@@ -92,3 +92,19 @@ The SDK declares camera and internet permissions and requests camera access when
 For predefined themes, custom font resources, and the optional font-scale limit, see [Themes and custom fonts](../README.md#themes-and-custom-fonts).
 
 See [SampleApp](../SampleApp/README.md) for a complete integration with camera support checks, themes, and result handling.
+
+## Returned results and historical display
+
+See the [returned-result contract](../Documentation/ReturnedResults.md) for 0.1.0-beta.7’s version 2 JSON, saved-result screens, localized custom-UI content, Kotlin/Java types, and backward compatibility. Upgrade the binary before using the new APIs.
+
+### Package all SDK languages for offline selection
+
+Explicit language selection uses local Android resources. In the host **application** module, disable App Bundle language splitting so a Play-installed app includes every SDK translation:
+
+```kotlin
+android {
+    bundle { language { enableSplit = false } }
+}
+```
+
+Do not filter out `en`, `da`, `it`, `nl`, or `sv` with host `resourceConfigurations`/`resConfigs`. SDK language APIs cannot restore resources removed by the host build. Both sample apps apply this setting; the library AAR cannot configure the consuming app's bundle. Verify language changes in the Play/bundle-installed build as well as debug APKs.
